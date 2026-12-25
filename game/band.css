@@ -1,0 +1,55 @@
+/* ==========================================================================
+   互动演练 · 站点入口带（首屏 hero 之后）
+   .gb / .gb-in / .gb-copy / .gb-kicker / .gb-title / .gb-sub / .gb-route / .gb-side
+   两张入口卡的样式由 rt.css（.gb-rt）与 dp.css（.gb-dp）各自提供
+   ========================================================================== */
+.gb{
+  position:relative;overflow:hidden;
+  background:#0C1015;color:#EDEAE4;
+  border-top:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.gb::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(112deg,rgba(255,255,255,.026) 0 1px,transparent 1px 30px),
+    radial-gradient(52% 130% at 88% 50%,rgba(217,164,65,.17),transparent 62%),
+    radial-gradient(40% 100% at 0% 100%,rgba(47,111,143,.2),transparent 60%);
+}
+.gb::after{
+  content:"演练";position:absolute;right:clamp(10px,3vw,54px);bottom:-.2em;
+  font-size:clamp(110px,17vw,240px);font-weight:900;line-height:1;letter-spacing:.02em;
+  color:rgba(255,255,255,.028);pointer-events:none;user-select:none;
+}
+.gb-in{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:clamp(20px,4vw,64px);
+  padding-block:clamp(26px,3.6vw,50px);
+}
+.gb-kicker{
+  display:flex;align-items:center;gap:10px;margin:0 0 10px;
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.24em;color:#D9A441;
+}
+.gb-kicker::before{content:"";width:22px;height:1px;background:#D9A441}
+.gb-title{
+  margin:0;font-size:clamp(26px,3.3vw,46px);font-weight:900;line-height:1.14;letter-spacing:.01em;
+}
+.gb-title em{font-style:normal;color:#D9A441}
+.gb-sub{
+  margin:10px 0 0;max-width:58ch;color:#AEB5BD;
+  font-size:clamp(12.5px,1.02vw,14.5px);line-height:1.78;
+}
+.gb-route{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;
+  margin:16px 0 0;padding:0;list-style:none;
+}
+.gb-route li{display:inline-flex;align-items:baseline;gap:6px;font-size:clamp(11.5px,1vw,13px);color:#98A0A8;white-space:nowrap}
+.gb-route li b{font-family:var(--font-mono);font-size:10px;font-weight:500;color:#D9A441}
+.gb-route li:not(:last-child)::after{content:"→";margin:0 clamp(6px,1vw,12px);color:#3E454D;font-size:11px}
+.gb-side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:none}
+
+@media (max-width:900px){
+  .gb-in{grid-template-columns:1fr;gap:20px}
+  .gb-side{align-items:flex-start;width:100%}
+}

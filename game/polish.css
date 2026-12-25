@@ -1,0 +1,47 @@
+/* ==========================================================================
+   全站精修层（克制）：
+   - 文字反选色 / 细滚动条 / 焦点态
+   - 章节垂直节奏略收紧（内容不动，只让留白没那么空）
+   - 章末导航条更轻
+   ========================================================================== */
+::selection{background:#C05621;color:#FBF7EE}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* 细滚动条（桌面 Chromium / WebKit） */
+@media (min-width:900px){
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{
+    background:rgba(120,108,90,.32);border-radius:99px;
+    border:3px solid transparent;background-clip:padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover{background:rgba(120,108,90,.55);border:3px solid transparent;background-clip:padding-box}
+}
+
+/* 键盘可达：统一焦点环 */
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid #D9A441;outline-offset:3px;border-radius:1px;
+}
+
+/* 章节节奏：略收 */
+.act-head{padding-top:clamp(46px,6.4vh,84px);padding-bottom:clamp(26px,3.8vh,50px)}
+.era{padding-top:clamp(44px,5.8vh,74px);padding-bottom:clamp(40px,5vh,64px)}
+.overview{padding-top:clamp(46px,6.4vh,82px);padding-bottom:clamp(44px,6vh,72px)}
+.epilogue{padding-top:clamp(52px,7.2vh,90px);padding-bottom:clamp(44px,6vh,70px)}
+.sources{padding-top:clamp(46px,6.4vh,82px)}
+.interlude{min-height:62vh}
+.interlude-inner{padding:48px 24px}
+.thesis{min-height:78vh}
+
+/* 章末导航条：更轻 */
+.chapbar{padding-top:18px;padding-bottom:32px;font-size:10.5px}
+.chapbar .cb-k{opacity:.45}
+.chapbar a{padding:5px 9px}
+
+/* 小屏：节奏再紧一点 */
+@media (max-width:640px){
+  .interlude{min-height:46vh}
+  .thesis{min-height:66vh}
+  .chapbar{padding-bottom:24px}
+}
